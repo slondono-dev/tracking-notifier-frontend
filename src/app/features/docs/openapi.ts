@@ -1,3 +1,5 @@
+import { environment } from '../../../environments/environment';
+
 export interface Schema {
   type?: string;
   format?: string;
@@ -103,7 +105,7 @@ export function toApiSpec(document: unknown): ApiSpec {
 const FORMAT_EXAMPLES: Record<string, () => unknown> = {
   uuid: () => crypto.randomUUID(),
   'date-time': () => new Date().toISOString(),
-  uri: () => 'http://webhook-mock:4000/hook',
+  uri: () => `${environment.receiverUrl}/hook`,
 };
 
 export function exampleOf(schema: Schema): unknown {

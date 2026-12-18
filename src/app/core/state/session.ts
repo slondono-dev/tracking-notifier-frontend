@@ -1,4 +1,5 @@
 import { effect, Injectable, signal } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 const STORAGE_KEY = 'tracking-notifier.session.v3';
 
@@ -11,7 +12,7 @@ interface SessionData {
 const DEFAULTS: SessionData = {
   tenant: 'pruebas',
   trackingNumber: 'GUIA1',
-  receiver: 'http://webhook-mock:4000',
+  receiver: environment.receiverUrl,
 };
 
 function restore(): SessionData {

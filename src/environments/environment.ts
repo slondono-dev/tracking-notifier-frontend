@@ -2,4 +2,6 @@
 export const environment = {
   apiUrl: '/api',
   publicApiUrl: 'http://localhost:3000',
+  // Test webhook receiver, as the API container reaches it inside docker compose
+  receiverUrl: 'http://webhook-mock:4000',
 };
