@@ -1,0 +1,54 @@
+@let item = operation();
+<div class="text" lang="en">
+  @if (item.description) {
+    <p>{{ item.description }}</p>
+  }
+
+  @if (item.parameters.length) {
+    <h3 lang="es">Parámetros</h3>
+    <dl>
+      @for (parameter of item.parameters; track parameter.name) {
+        <div>
+          <dt>
+            <code>{{ parameter.name }}</code>
+            <span lang="es"
+              >{{ parameter.in }}{{ parameter.required ? ', obligatorio' : ', opcional' }}</span
+            >
+          </dt>
+          <dd>
+            <code>{{ parameter.schema.enum?.join(' | ') ?? parameter.schema.pattern }}</code>
+          </dd>
+        </div>
+      }
+    </dl>
+  }
+
+  @if (item.body; as body) {
+    <h3 lang="es">Cuerpo</h3>
+    <tn-schema-view lang="es" [schema]="body" />
+  }
+
+  <h3 lang="es">Respuestas</h3>
+  <ul>
+    @for (response of item.responses; track response.status) {
+      <li>
+        @if (response.schema?.properties) {
+          <details>
+            <summary>
+              <b [class.bad]="response.status >= '400'">{{ response.status }}</b>
+              {{ response.description }}
+            </summary>
+            <tn-schema-view lang="es" [schema]="response.schema!" />
+          </details>
+        } @else {
+          <p class="plain">
+            <b [class.bad]="response.status >= '400'">{{ response.status }}</b>
+            {{ response.description }}
+          </p>
+        }
+      </li>
+    }
+  </ul>
+</div>
+
+<tn-try-it [operation]="item" />

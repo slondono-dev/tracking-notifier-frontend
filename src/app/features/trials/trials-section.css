@@ -1,0 +1,128 @@
+.run-all {
+  justify-self: start;
+  margin-top: 0.5rem;
+}
+
+ol {
+  padding: 0.5rem 1.75rem;
+}
+
+ol > li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) 5.5rem auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 1.1rem 0;
+}
+
+ol > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.index {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+.verdict {
+  justify-self: end;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-state='passed'] .verdict {
+  color: var(--success);
+}
+
+[data-state='failed'] .verdict {
+  color: var(--danger);
+}
+
+[data-state='running'] .verdict {
+  color: var(--blue);
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+
+.steps {
+  grid-column: 2 / -1;
+  max-width: 34rem;
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.6rem;
+}
+
+.steps li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  padding-left: 1.1rem;
+  border-left: 2px solid var(--success);
+  font-size: 0.875rem;
+  animation: appear 0.25s ease-out;
+}
+
+.steps li.failed {
+  border-left-color: var(--danger);
+}
+
+.failed code,
+.expected {
+  color: var(--danger);
+}
+
+.expected {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.4;
+  }
+}
+
+@media (max-width: 600px) {
+  ol {
+    padding: 0.25rem 1.1rem;
+  }
+
+  ol > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .index {
+    display: none;
+  }
+
+  .verdict {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .steps {
+    grid-column: 1 / -1;
+  }
+}
+
+ol > li > button {
+  min-height: 38px;
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+}

@@ -1,0 +1,61 @@
+<tn-section-heading
+  index="03"
+  eyebrow="Ensayos"
+  title="Diez reglas del servicio, probadas en vivo."
+>
+  <button
+    class="primary run-all"
+    type="button"
+    [disabled]="store.running()"
+    (click)="store.run(trials)"
+  >
+    Correr todos
+  </button>
+</tn-section-heading>
+
+<ol class="glass">
+  @for (trial of trials; track trial.id) {
+    @let run = store.runs()[trial.id];
+    <li [attr.data-state]="run?.state">
+      <span class="index">{{ ($index + 1).toString().padStart(2, '0') }}</span>
+      <div class="text">
+        <h3>{{ trial.title }}</h3>
+        <p class="hint">{{ trial.summary }}</p>
+      </div>
+      <span class="verdict" role="status">
+        @switch (run?.state) {
+          @case ('passed') {
+            Pasa
+          }
+          @case ('failed') {
+            Falla
+          }
+          @case ('running') {
+            En curso
+          }
+        }
+      </span>
+      <button
+        type="button"
+        [attr.aria-label]="'Correr ' + trial.title"
+        [disabled]="store.running()"
+        (click)="store.run([trial])"
+      >
+        Correr
+      </button>
+      @if (run?.steps?.length) {
+        <ul class="steps">
+          @for (step of run!.steps; track $index) {
+            <li [class.failed]="!step.passed">
+              <span>{{ step.label }}</span>
+              <code>{{ step.actual }}</code>
+              @if (!step.passed) {
+                <span class="expected">esperado {{ step.expected }}</span>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </li>
+  }
+</ol>

@@ -1,0 +1,152 @@
+:host {
+  display: grid;
+  gap: 2.25rem;
+  max-width: 44rem;
+}
+
+.intro {
+  display: grid;
+  gap: 1.25rem;
+}
+
+h1 {
+  color: var(--navy);
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  max-width: 30ch;
+  color: var(--muted);
+  font-size: 1.1875rem;
+}
+
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 34rem;
+  padding: 0.4rem 0.4rem 0.4rem 1.25rem;
+  border-radius: 999px;
+}
+
+.prefix {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.lookup input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 1.0625rem;
+  font-weight: 500;
+}
+
+.lookup input:focus-visible {
+  outline: none;
+}
+
+.lookup:focus-within {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.lookup button {
+  flex: none;
+  padding-inline: 1.5rem;
+}
+
+.result:empty {
+  display: none;
+}
+
+.shipment {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.shipment header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.number {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--muted);
+}
+
+.number code {
+  font-size: 0.9375rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--navy);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.status::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--status);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--status) 18%, transparent);
+}
+
+.notice {
+  padding: 1rem 1.25rem;
+  font-size: 0.9375rem;
+  animation: rise 0.4s ease-out both;
+}
+
+.notice a {
+  margin-left: 0.35rem;
+  color: var(--blue);
+  font-weight: 600;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 600px) {
+  .lead {
+    font-size: 1.0625rem;
+  }
+
+  .lookup {
+    padding-left: 1rem;
+  }
+
+  .prefix {
+    display: none;
+  }
+
+  .shipment {
+    padding: 1.1rem;
+  }
+}

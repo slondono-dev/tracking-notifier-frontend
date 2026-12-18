@@ -1,0 +1,31 @@
+@if (log.latest(); as latest) {
+  <details class="glass">
+    <summary aria-label="Peticiones a la API">
+      <span class="pulse" [class.bad]="latest.status >= 400 || !latest.status"></span>
+      <code class="line">{{ latest.method }} {{ latest.path }}</code>
+      <code class="status" [class.bad]="latest.status >= 400 || !latest.status">{{
+        latest.status || '—'
+      }}</code>
+    </summary>
+    <ol>
+      @for (exchange of log.exchanges(); track exchange.id) {
+        <li>
+          <details>
+            <summary>
+              <code class="line">{{ exchange.method }} {{ exchange.path }}</code>
+              <code class="time">{{ exchange.duration }} ms</code>
+              <code class="status" [class.bad]="exchange.status >= 400 || !exchange.status">{{
+                exchange.status || '—'
+              }}</code>
+            </summary>
+            <pre>X-Tenant-Id: {{ exchange.tenant ?? '—' }}</pre>
+            @if (exchange.request) {
+              <pre>{{ exchange.request | json }}</pre>
+            }
+            <pre>{{ exchange.response | json }}</pre>
+          </details>
+        </li>
+      }
+    </ol>
+  </details>
+}

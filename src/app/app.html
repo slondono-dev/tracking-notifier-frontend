@@ -1,0 +1,75 @@
+<tn-decor />
+
+<header>
+  <a class="brand" href="#rastreo" aria-label="Domina tracking, inicio">
+    <span class="wordmark">domina</span>
+    <span class="product">tracking</span>
+  </a>
+  <nav aria-label="Secciones">
+    @for (item of navigation; track item.id) {
+      <a [href]="'#' + item.id">{{ item.label }}</a>
+    }
+  </nav>
+  <div class="context">
+    <p
+      class="health"
+      role="status"
+      [title]="healthy() ? 'API en línea' : 'API sin conexión'"
+      [class.up]="healthy()"
+      [class.down]="healthy() === false"
+    >
+      <span>{{ healthy() === false ? 'Sin conexión' : 'API' }}</span>
+    </p>
+    <label class="tenant">
+      <span>Tenant</span>
+      <input
+        name="tenant"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="64"
+        [(ngModel)]="session.tenant"
+      />
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="rastreo" class="hero" aria-labelledby="hero-title">
+    <tn-tracking-section />
+  </section>
+
+  <section id="eventos" aria-label="Eventos">
+    <tn-events-section />
+  </section>
+
+  <section id="ensayos" aria-label="Ensayos">
+    @defer (on viewport) {
+      <tn-trials-section />
+    } @placeholder {
+      <div class="slot"></div>
+    }
+  </section>
+
+  <section id="webhook" aria-label="Webhook">
+    @defer (on viewport) {
+      <tn-webhook-section />
+    } @placeholder {
+      <div class="slot"></div>
+    }
+  </section>
+
+  <section id="api" aria-label="API">
+    @defer (on viewport) {
+      <tn-docs-section />
+    } @placeholder {
+      <div class="slot"></div>
+    }
+  </section>
+</main>
+
+<footer>
+  <span class="wordmark">domina</span>
+  <span class="eyebrow">tracking-notifier · prueba técnica · datos ficticios</span>
+</footer>
+
+<tn-request-log />

@@ -1,0 +1,74 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 25rem);
+  align-items: start;
+  gap: 2.5rem;
+}
+
+tn-try-it {
+  position: sticky;
+  top: 92px;
+}
+
+h3 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+dl div,
+li {
+  padding: 0.45rem 0;
+}
+
+dl div + div,
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+dt code {
+  margin-right: 0.6rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+dt span,
+dd {
+  color: var(--muted);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+
+summary {
+  cursor: pointer;
+}
+
+li b {
+  display: inline-block;
+  margin-right: 0.5rem;
+  color: var(--success);
+}
+
+li b.bad {
+  color: var(--danger);
+}
+
+.plain {
+  padding-left: 1.05rem;
+}
+
+details tn-schema-view {
+  display: block;
+  padding: 0.5rem 0 0 1.05rem;
+}
+
+@media (max-width: 1080px) {
+  :host {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  tn-try-it {
+    position: static;
+  }
+}

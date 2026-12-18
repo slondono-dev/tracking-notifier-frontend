@@ -1,0 +1,50 @@
+<div class="intro">
+  <p class="eyebrow">Microservicio · tracking-notifier</p>
+  <h1 id="hero-title">Cada envío,<br />evento por evento.</h1>
+  <p class="lead">Rastrea una guía, registra su recorrido y prueba la API en vivo.</p>
+</div>
+
+<form class="lookup glass" role="search" (ngSubmit)="store.open()">
+  <label for="tracking-number" class="visually-hidden">Número de guía</label>
+  <span class="prefix" aria-hidden="true">Guía</span>
+  <input
+    id="tracking-number"
+    name="trackingNumber"
+    autocomplete="off"
+    spellcheck="false"
+    maxlength="64"
+    placeholder="GUIA-1001"
+    [ngModel]="session.trackingNumber()"
+    (ngModelChange)="changeTrackingNumber($event)"
+  />
+  <button class="primary" [disabled]="!session.trackingNumber() || store.loading()">
+    Rastrear
+  </button>
+</form>
+
+<div class="result" aria-live="polite">
+  @if (store.shipment(); as shipment) {
+    <article class="glass shipment" [style.--status]="status()!.color">
+      <header>
+        <div>
+          <p class="number">
+            <code>{{ shipment.trackingNumber }}</code>
+            <tn-copy-button [value]="shipment.trackingNumber" label="Copiar número de guía" />
+          </p>
+          <p class="status">{{ status()!.label }}</p>
+        </div>
+        <p class="eyebrow">{{ shipment.events.length }} eventos · {{ session.tenant() }}</p>
+      </header>
+      <tn-shipment-timeline [events]="shipment.events" />
+    </article>
+  } @else if (store.error(); as error) {
+    <p class="glass notice" [class.failure]="error.code !== 'SHIPMENT_NOT_FOUND'">
+      @if (error.code === 'SHIPMENT_NOT_FOUND') {
+        La guía no existe en <code>{{ session.tenant() }}</code>.
+        <a href="#eventos">Registra su primer evento</a>
+      } @else {
+        {{ error.message }}
+      }
+    </p>
+  }
+</div>

@@ -1,0 +1,64 @@
+<tn-section-heading index="02" eyebrow="Eventos" title="Registra el recorrido de la guía." />
+
+<div class="layout">
+  <form class="glass form" (ngSubmit)="send(draft())">
+    <label class="field">
+      <span>Guía</span>
+      <input
+        name="trackingNumber"
+        class="mono"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="64"
+        [ngModel]="session.trackingNumber()"
+        (ngModelChange)="changeTrackingNumber($event)"
+      />
+    </label>
+
+    <fieldset class="field">
+      <legend>Estado</legend>
+      <div class="statuses">
+        @for (item of statuses; track item) {
+          <label [style.--status]="info[item].color">
+            <input type="radio" name="status" [value]="item" [(ngModel)]="status" />
+            {{ info[item].label }}
+          </label>
+        }
+      </div>
+    </fieldset>
+
+    <div class="pair">
+      <label class="field">
+        <span>Fecha</span>
+        <input type="datetime-local" step="1" name="occurredAt" [(ngModel)]="occurredAt" />
+      </label>
+      <tn-event-id-field [(value)]="eventId" />
+    </div>
+
+    <label class="field">
+      <span>Observación</span>
+      <input name="note" maxlength="500" autocomplete="off" [(ngModel)]="note" />
+    </label>
+
+    <div class="actions">
+      <button class="primary" [disabled]="sending() || !session.trackingNumber()">Enviar</button>
+      @if (lastEvent(); as event) {
+        <button type="button" [disabled]="sending()" (click)="send(event)">
+          Reenviar el último
+        </button>
+      }
+    </div>
+  </form>
+
+  <div class="request" aria-label="Petición">
+    <p class="line"><b>POST</b> /shipments/{{ session.trackingNumber() || '…' }}/events</p>
+    <p class="header">X-Tenant-Id: {{ session.tenant() }}</p>
+    <pre>{{ draft() | json }}</pre>
+    <p class="response" role="status">
+      @if (outcome(); as outcome) {
+        <b [class.bad]="outcome.status >= 400 || !outcome.status">{{ outcome.status || '—' }}</b>
+        {{ outcome.label }}
+      }
+    </p>
+  </div>
+</div>

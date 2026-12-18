@@ -1,0 +1,45 @@
+<form (ngSubmit)="send()">
+  @for (parameter of operation().parameters; track parameter.name) {
+    <label class="field">
+      <span>{{ parameter.name }}</span>
+      @if (parameter.schema.enum; as options) {
+        <select
+          [name]="parameter.name"
+          [ngModel]="values()[parameter.name]"
+          (ngModelChange)="setValue(parameter.name, $event)"
+        >
+          <option value="">Sin filtro</option>
+          @for (option of options; track option) {
+            <option [value]="option">{{ option }}</option>
+          }
+        </select>
+      } @else {
+        <input
+          autocomplete="off"
+          spellcheck="false"
+          [name]="parameter.name"
+          [ngModel]="values()[parameter.name]"
+          (ngModelChange)="setValue(parameter.name, $event)"
+        />
+      }
+    </label>
+  }
+  @if (operation().body) {
+    <label class="field">
+      <span>Cuerpo JSON</span>
+      <textarea name="body" rows="7" spellcheck="false" [(ngModel)]="body"></textarea>
+    </label>
+  }
+  <button class="primary" [disabled]="sending() || missingPath()">
+    Enviar {{ operation().method }}
+  </button>
+</form>
+
+<div aria-live="polite">
+  @if (reply(); as reply) {
+    <p class="status" [class.bad]="reply.status >= 400 || !reply.status">
+      {{ reply.status || 'Sin respuesta' }} <span>{{ reply.duration }} ms</span>
+    </p>
+    <pre>{{ reply.body }}</pre>
+  }
+</div>

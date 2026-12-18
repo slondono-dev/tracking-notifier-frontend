@@ -1,0 +1,89 @@
+<tn-section-heading index="04" eyebrow="Webhook" title="Avisos con reintentos y firma." />
+
+<div class="layout">
+  <form class="glass config" (ngSubmit)="save()">
+    <label class="field">
+      <span>URL</span>
+      <input name="url" class="mono" autocomplete="off" spellcheck="false" [(ngModel)]="url" />
+    </label>
+    <div class="presets" role="group" aria-label="Receptor de prueba">
+      @for (item of receiverPaths; track item.path) {
+        <button
+          type="button"
+          [attr.aria-pressed]="url() === session.receiver() + item.path"
+          (click)="url.set(session.receiver() + item.path)"
+        >
+          <code>{{ item.path }}</code>
+          <span>{{ item.label }}</span>
+        </button>
+      }
+    </div>
+    <div class="save">
+      <button class="primary" [disabled]="!url().trim() || url().trim() === savedUrl()">
+        Guardar
+      </button>
+      @if (error(); as error) {
+        <p class="failure" role="alert">{{ error.message }}</p>
+      } @else if (savedUrl()) {
+        <p class="active">
+          <span>Activo</span> <code>{{ savedUrl() }}</code>
+        </p>
+      } @else {
+        <p class="hint">Sin webhook</p>
+      }
+    </div>
+    <details>
+      <summary>Receptor</summary>
+      <input
+        name="receiver"
+        class="mono"
+        aria-label="URL base del receptor de prueba"
+        autocomplete="off"
+        [(ngModel)]="session.receiver"
+      />
+      <p class="hint">Docker: webhook-mock:4000 · local: localhost:4000</p>
+    </details>
+  </form>
+
+  <section class="glass notifications" aria-labelledby="notifications-title">
+    <div class="heading">
+      <h3 id="notifications-title">Notificaciones</h3>
+      <select name="filter" aria-label="Filtrar por estado" [(ngModel)]="filter">
+        <option value="">Todas</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ info[status].label }}</option>
+        }
+      </select>
+      <button
+        type="button"
+        class="refresh"
+        aria-label="Actualizar"
+        title="Actualizar"
+        (click)="refresh()"
+      >
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" />
+        </svg>
+      </button>
+    </div>
+    <ul>
+      @for (item of notifications(); track item.id) {
+        <li [style.--status]="info[item.status].color">
+          <span class="state">{{ info[item.status].label }}</span>
+          <span class="id">
+            <code>{{ item.eventId | shortId }}</code>
+            <tn-copy-button [value]="item.eventId" label="Copiar eventId" />
+          </span>
+          <span class="attempts">{{ item.attempts }}×</span>
+          @if (item.status === 'PENDING') {
+            <span class="detail">Próximo {{ formatDate(item.nextAttemptAt) }}</span>
+          } @else if (item.status === 'FAILED' && item.lastError) {
+            <span class="detail">{{ item.lastError }}</span>
+          }
+        </li>
+      } @empty {
+        <li class="empty hint">Sin notificaciones</li>
+      }
+    </ul>
+  </section>
+</div>
