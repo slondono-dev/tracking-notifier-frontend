@@ -1,6 +1,6 @@
 import { effect, Injectable, signal } from '@angular/core';
 
-const STORAGE_KEY = 'tracking-notifier.session';
+const STORAGE_KEY = 'tracking-notifier.session.v3';
 
 interface SessionData {
   tenant: string;
@@ -9,8 +9,8 @@ interface SessionData {
 }
 
 const DEFAULTS: SessionData = {
-  tenant: 'acme',
-  trackingNumber: 'GUIA-1001',
+  tenant: 'pruebas',
+  trackingNumber: 'GUIA1',
   receiver: 'http://webhook-mock:4000',
 };
 

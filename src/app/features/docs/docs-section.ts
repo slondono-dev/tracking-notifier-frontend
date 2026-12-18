@@ -1,6 +1,6 @@
 import { Component, inject, resource } from '@angular/core';
 import { SectionHeading } from '../../shared/section-heading';
-import { OpenApiLoader, SPEC_URL } from './openapi-loader';
+import { OpenApiLoader } from './openapi-loader';
 import { OperationView } from './operation-view';
 
 @Component({
@@ -18,7 +18,7 @@ import { OperationView } from './operation-view';
       >
         <p class="meta">
           <code>{{ api.server }}</code>
-          <a [href]="specUrl" download>openapi.yaml</a>
+          <a [href]="api.downloadUrl" download="openapi.yaml">openapi.yaml</a>
         </p>
       </tn-section-heading>
       <div class="glass operations">
@@ -149,6 +149,5 @@ import { OperationView } from './operation-view';
 export class DocsSection {
   private readonly loader = inject(OpenApiLoader);
 
-  protected readonly specUrl = SPEC_URL;
   protected readonly spec = resource({ loader: () => this.loader.load() });
 }

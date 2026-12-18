@@ -31,6 +31,7 @@ export class EventsSection {
   protected readonly statuses = SHIPMENT_STATUSES;
   protected readonly info = SHIPMENT_STATUS_INFO;
   protected readonly status = signal<ShipmentStatus>('CREADA');
+  protected readonly customStatus = signal('');
   protected readonly occurredAt = signal(localNow());
   protected readonly note = signal('');
   protected readonly eventId = signal<string>(crypto.randomUUID());
@@ -40,7 +41,7 @@ export class EventsSection {
 
   protected readonly draft = computed<TrackingEvent>(() => ({
     eventId: this.eventId().trim(),
-    estado: this.status(),
+    estado: (this.customStatus().trim().toUpperCase() || this.status()) as ShipmentStatus,
     fechaEvento: this.occurredAt() && new Date(this.occurredAt()).toISOString(),
     observacion: this.note().trim() || undefined,
   }));

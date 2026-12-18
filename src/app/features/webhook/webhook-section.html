@@ -1,11 +1,12 @@
-<tn-section-heading index="04" eyebrow="Webhook" title="Avisos con reintentos y firma." />
+<tn-section-heading index="04" eyebrow="Avisos" title="Avisos automáticos a otro sistema." />
 
 <div class="layout">
   <form class="glass config" (ngSubmit)="save()">
     <label class="field">
-      <span>URL</span>
+      <span>¿A dónde enviamos los avisos?</span>
       <input name="url" class="mono" autocomplete="off" spellcheck="false" [(ngModel)]="url" />
     </label>
+    <p class="hint">O elige un receptor de prueba para ver qué pasa en cada caso:</p>
     <div class="presets" role="group" aria-label="Receptor de prueba">
       @for (item of receiverPaths; track item.path) {
         <button
@@ -13,7 +14,7 @@
           [attr.aria-pressed]="url() === session.receiver() + item.path"
           (click)="url.set(session.receiver() + item.path)"
         >
-          <code>{{ item.path }}</code>
+          <strong>{{ item.title }}</strong>
           <span>{{ item.label }}</span>
         </button>
       }
@@ -26,14 +27,14 @@
         <p class="failure" role="alert">{{ error.message }}</p>
       } @else if (savedUrl()) {
         <p class="active">
-          <span>Activo</span> <code>{{ savedUrl() }}</code>
+          <span>Avisando a </span><code>{{ savedUrl() }}</code>
         </p>
       } @else {
-        <p class="hint">Sin webhook</p>
+        <p class="hint">Todavía no hay una dirección guardada</p>
       }
     </div>
     <details>
-      <summary>Receptor</summary>
+      <summary>Avanzado: dirección del receptor de prueba</summary>
       <input
         name="receiver"
         class="mono"
@@ -45,45 +46,50 @@
     </details>
   </form>
 
-  <section class="glass notifications" aria-labelledby="notifications-title">
-    <div class="heading">
-      <h3 id="notifications-title">Notificaciones</h3>
-      <select name="filter" aria-label="Filtrar por estado" [(ngModel)]="filter">
-        <option value="">Todas</option>
-        @for (status of statuses; track status) {
-          <option [value]="status">{{ info[status].label }}</option>
-        }
-      </select>
-      <button
-        type="button"
-        class="refresh"
-        aria-label="Actualizar"
-        title="Actualizar"
-        (click)="refresh()"
-      >
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" />
-        </svg>
-      </button>
-    </div>
-    <ul>
-      @for (item of notifications(); track item.id) {
-        <li [style.--status]="info[item.status].color">
-          <span class="state">{{ info[item.status].label }}</span>
-          <span class="id">
-            <code>{{ item.eventId | shortId }}</code>
-            <tn-copy-button [value]="item.eventId" label="Copiar eventId" />
-          </span>
-          <span class="attempts">{{ item.attempts }}×</span>
-          @if (item.status === 'PENDING') {
-            <span class="detail">Próximo {{ formatDate(item.nextAttemptAt) }}</span>
-          } @else if (item.status === 'FAILED' && item.lastError) {
-            <span class="detail">{{ item.lastError }}</span>
+  <div class="column">
+    <tn-notifications-chart class="glass" />
+    <section class="glass notifications" aria-labelledby="notifications-title">
+      <div class="heading">
+        <h3 id="notifications-title">Avisos enviados</h3>
+        <select name="filter" aria-label="Filtrar por estado" [(ngModel)]="filter">
+          <option value="">Todas</option>
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ info[status].label }}</option>
           }
-        </li>
-      } @empty {
-        <li class="empty hint">Sin notificaciones</li>
-      }
-    </ul>
-  </section>
+        </select>
+        <button
+          type="button"
+          class="refresh"
+          aria-label="Actualizar"
+          title="Actualizar"
+          (click)="refresh()"
+        >
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3" />
+          </svg>
+        </button>
+      </div>
+      <ul>
+        @for (item of notifications(); track item.id) {
+          <li [style.--status]="info[item.status].color">
+            <span class="state">{{ info[item.status].label }}</span>
+            <span class="id">
+              <code>{{ item.eventId | shortId }}</code>
+              <tn-copy-button [value]="item.eventId" label="Copiar eventId" />
+            </span>
+            <span class="attempts"
+              >{{ item.attempts }} {{ item.attempts === 1 ? 'intento' : 'intentos' }}</span
+            >
+            @if (item.status === 'PENDING') {
+              <span class="detail">Próximo intento: {{ formatDate(item.nextAttemptAt) }}</span>
+            } @else if (item.status === 'FAILED' && item.lastError) {
+              <span class="detail">{{ item.lastError }}</span>
+            }
+          </li>
+        } @empty {
+          <li class="empty hint">Aún no se ha enviado ningún aviso</li>
+        }
+      </ul>
+    </section>
+  </div>
 </div>

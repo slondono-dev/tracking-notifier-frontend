@@ -2,7 +2,7 @@
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <title>Domina · tracking</title>
+    <title>Prueba técnica · Domina</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f7fb" />
@@ -11,8 +11,220 @@
       content="Rastreo de guías y referencia de la API de tracking-notifier"
     />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <style>
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background:
+          radial-gradient(60% 50% at 50% 45%, rgb(232 233 255 / 0.9), transparent 70%),
+          radial-gradient(circle, #c9cbe0 1px, transparent 1.2px) 0 0 / 26px 26px,
+          #f6f7fb;
+        transition:
+          opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.7s;
+      }
+      .loaded #loader {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loaded #loader .stage {
+        transform: translateY(-14px) scale(0.98);
+      }
+      #loader .stage {
+        display: grid;
+        justify-items: center;
+        gap: 1.4rem;
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      #loader .scene {
+        position: relative;
+        width: 220px;
+        height: 120px;
+        overflow: hidden;
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent);
+      }
+      #loader .truck {
+        position: absolute;
+        left: 50%;
+        bottom: 22px;
+        width: 128px;
+        margin-left: -64px;
+        animation: tn-ride 0.45s ease-in-out infinite alternate;
+        filter: drop-shadow(0 10px 10px rgb(7 10 77 / 0.18));
+      }
+      #loader .wheel {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: tn-spin 0.5s linear infinite;
+      }
+      #loader .road {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 16px;
+        height: 3px;
+        border-radius: 3px;
+        background: repeating-linear-gradient(90deg, #1722ff 0 18px, transparent 18px 34px);
+        opacity: 0.35;
+        animation: tn-road 0.5s linear infinite;
+      }
+      #loader .shadow {
+        position: absolute;
+        left: 50%;
+        bottom: 12px;
+        width: 120px;
+        height: 12px;
+        margin-left: -60px;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgb(7 10 77 / 0.22), transparent);
+        animation: tn-shadow 0.45s ease-in-out infinite alternate;
+      }
+      #loader .wordmark {
+        color: #070a4d;
+        font:
+          italic 800 2rem/1 'Sora Variable',
+          system-ui,
+          sans-serif;
+        letter-spacing: -0.045em;
+      }
+      #loader .wordmark::after {
+        content: '';
+        display: inline-block;
+        width: 0.32em;
+        height: 0.32em;
+        margin-left: 0.08em;
+        border-radius: 2px;
+        background: #ffd117;
+      }
+      #loader .bar {
+        width: 160px;
+        height: 3px;
+        overflow: hidden;
+        border-radius: 3px;
+        background: #e8e9ff;
+      }
+      #loader .bar::after {
+        content: '';
+        display: block;
+        width: 40%;
+        height: 100%;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #1722ff, #8f95ff);
+        animation: tn-bar 1.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+      }
+      #loader p {
+        margin: 0;
+        color: #565b78;
+        font:
+          500 0.7rem/1 'JetBrains Mono Variable',
+          ui-monospace,
+          monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      @keyframes tn-ride {
+        to {
+          transform: translateY(-2px);
+        }
+      }
+      @keyframes tn-shadow {
+        to {
+          transform: scaleX(0.94);
+          opacity: 0.8;
+        }
+      }
+      @keyframes tn-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes tn-road {
+        to {
+          background-position: -34px 0;
+        }
+      }
+      @keyframes tn-bar {
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(250%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loader *,
+        #loader *::after {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="loader" role="status" aria-label="Cargando">
+      <div class="stage">
+        <div class="scene" aria-hidden="true">
+          <div class="road"></div>
+          <div class="shadow"></div>
+          <svg class="truck" viewBox="0 0 128 72">
+            <defs>
+              <linearGradient id="tn-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff" />
+                <stop offset="1" stop-color="#e4e6f3" />
+              </linearGradient>
+              <linearGradient id="tn-glass" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3b42a8" />
+                <stop offset="1" stop-color="#070a4d" />
+              </linearGradient>
+            </defs>
+            <rect x="4" y="6" width="78" height="46" rx="5" fill="url(#tn-body)" />
+            <path d="M4 40 L82 37 V47 a5 5 0 0 1 -5 5 H9 a5 5 0 0 1 -5 -5 Z" fill="#1722ff" />
+            <path d="M4 38.4 L82 35.4 V37 L4 40 Z" fill="#ffd117" />
+            <text
+              x="12"
+              y="28"
+              fill="#070a4d"
+              font-family="'Sora Variable', system-ui, sans-serif"
+              font-size="13"
+              font-style="italic"
+              font-weight="800"
+              letter-spacing="-0.6"
+            >
+              domina
+            </text>
+            <rect x="60" y="23" width="3.5" height="3.5" rx="0.6" fill="#ffd117" />
+            <path
+              d="M85 18 h18 a6 6 0 0 1 5 3 l10 14 a6 6 0 0 1 1 3.4 V47 a5 5 0 0 1 -5 5 H85 Z"
+              fill="url(#tn-body)"
+            />
+            <path d="M99 22 h4 a4 4 0 0 1 3.3 1.7 l7.4 10.3 H99 Z" fill="url(#tn-glass)" />
+            <rect x="116" y="44" width="5" height="4" rx="1.4" fill="#fffbe6" />
+            <rect x="84" y="49" width="38" height="3.5" rx="1.6" fill="#ffd117" />
+            <rect x="2" y="44" width="2.6" height="6" rx="1" fill="#c8102e" />
+            <g class="wheel">
+              <circle cx="24" cy="56" r="9" fill="#1b1d2e" />
+              <circle cx="24" cy="56" r="3.6" fill="#d9dbe8" />
+              <rect x="22.8" y="49.5" width="2.4" height="13" rx="1" fill="#d9dbe8" opacity="0.6" />
+            </g>
+            <g class="wheel">
+              <circle cx="100" cy="56" r="9" fill="#1b1d2e" />
+              <circle cx="100" cy="56" r="3.6" fill="#d9dbe8" />
+              <rect x="98.8" y="49.5" width="2.4" height="13" rx="1" fill="#d9dbe8" opacity="0.6" />
+            </g>
+          </svg>
+        </div>
+        <span class="wordmark">domina</span>
+        <div class="bar"></div>
+        <p>Preparando la ruta</p>
+      </div>
+    </div>
+    <script>
+      // Never leave the loader up if the 3D scene is slow or fails.
+      setTimeout(() => document.documentElement.classList.add('loaded'), 8000);
+    </script>
     <tn-root></tn-root>
   </body>
 </html>

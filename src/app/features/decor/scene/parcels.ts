@@ -69,7 +69,14 @@ export class Parcels {
     }
   }
 
-  update(delta: number, elapsed: number, motion: number, speed: number, intro: number): void {
+  update(
+    delta: number,
+    elapsed: number,
+    motion: number,
+    speed: number,
+    intro: number,
+    visibility = 1,
+  ): void {
     for (const parcel of this.parcels) {
       const { object } = parcel;
       object.position.x -= speed * parcel.parallax * delta * motion;
@@ -81,7 +88,8 @@ export class Parcels {
       object.position.y = parcel.baseY + 0.06 * Math.sin(elapsed * 0.5 + parcel.phase) * motion;
       object.rotation.y += 0.15 * delta * motion;
       const t = Math.min(Math.max((intro - parcel.delay) / 0.9, 0), 1);
-      object.scale.setScalar((0.6 + 0.4 * easeOutBack(t)) * Math.max(edge, 0));
+      object.scale.setScalar((0.6 + 0.4 * easeOutBack(t)) * Math.max(edge, 0) * visibility);
+      object.visible = visibility > 0.01;
     }
   }
 }

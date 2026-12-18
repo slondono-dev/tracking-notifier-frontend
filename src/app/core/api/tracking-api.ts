@@ -1,5 +1,6 @@
 import {
   ApiResult,
+  NotificationTotals,
   NotificationStatus,
   Shipment,
   TrackingEvent,
@@ -21,4 +22,6 @@ export abstract class TrackingApi {
     silent?: boolean,
   ): Promise<ApiResult<WebhookNotification[]>>;
   abstract isHealthy(): Promise<boolean>;
+  // Totals of every tenant, read from GET /metrics. Null when the API does not answer.
+  abstract getNotificationTotals(): Promise<NotificationTotals | null>;
 }

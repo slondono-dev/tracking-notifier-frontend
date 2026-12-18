@@ -1,18 +1,21 @@
 import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { SKIP_LOG } from './exchange-log';
 import {
   ApiError,
   ApiResult,
+  NOTIFICATION_STATUSES,
   NotificationStatus,
+  NotificationTotals,
   Shipment,
   TrackingEvent,
   WebhookNotification,
 } from './models';
 import { TrackingApi } from './tracking-api';
 
-export const API_BASE = '/api';
+export const API_BASE = environment.apiUrl;
 
 function toApiError(error: HttpErrorResponse): ApiError {
   return (
@@ -21,6 +24,16 @@ function toApiError(error: HttpErrorResponse): ApiError {
       message: 'El microservicio no responde. Revisa que esté corriendo en el puerto 3000.',
     }
   );
+}
+
+// Reads lines like: tracking_notifier_notifications{status="FAILED"} 9
+function parseTotals(text: string): NotificationTotals {
+  const totals = { PENDING: 0, DELIVERED: 0, FAILED: 0 } as NotificationTotals;
+  for (const status of NOTIFICATION_STATUSES) {
+    const match = text.match(new RegExp(`status="${status}"\\}\\s+(\\d+)`));
+    totals[status] = match ? Number(match[1]) : 0;
+  }
+  return totals;
 }
 
 @Injectable()
@@ -62,6 +75,20 @@ export class HttpTrackingApi extends TrackingApi {
   async isHealthy(): Promise<boolean> {
     const result = await this.request('GET', '/health', { silent: true });
     return result.ok;
+  }
+
+  async getNotificationTotals(): Promise<NotificationTotals | null> {
+    try {
+      const text = await firstValueFrom(
+        this.http.get(API_BASE + '/metrics', {
+          responseType: 'text',
+          context: new HttpContext().set(SKIP_LOG, true),
+        }),
+      );
+      return parseTotals(text);
+    } catch {
+      return null;
+    }
   }
 
   private shipmentPath(trackingNumber: string): string {

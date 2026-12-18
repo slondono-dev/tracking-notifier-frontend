@@ -4,6 +4,8 @@ export type ShipmentStatus = (typeof SHIPMENT_STATUSES)[number];
 export const NOTIFICATION_STATUSES = ['PENDING', 'DELIVERED', 'FAILED'] as const;
 export type NotificationStatus = (typeof NOTIFICATION_STATUSES)[number];
 
+export type NotificationTotals = Record<NotificationStatus, number>;
+
 export interface TrackingEvent {
   eventId: string;
   estado: ShipmentStatus;

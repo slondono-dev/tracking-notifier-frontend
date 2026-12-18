@@ -58,6 +58,15 @@ legend {
   outline-offset: 2px;
 }
 
+.statuses label.off:has(:checked) {
+  background: transparent;
+  color: var(--ink);
+}
+
+.custom {
+  margin-top: 0.5rem;
+}
+
 .statuses input {
   position: absolute;
   inset: 0;

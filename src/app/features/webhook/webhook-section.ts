@@ -12,19 +12,20 @@ import { CopyButton } from '../../shared/copy-button';
 import { SectionHeading } from '../../shared/section-heading';
 import { ShortIdPipe } from '../../shared/short-id';
 import { formatDate, NOTIFICATION_STATUS_INFO } from '../../shared/status-info';
+import { NotificationsChart } from './notifications-chart';
 
 const REFRESH_INTERVAL_MS = 2_500;
 
 const RECEIVER_PATHS = [
-  { path: '/hook', label: '200' },
-  { path: '/flaky', label: '500 × 2' },
-  { path: '/fail', label: 'Siempre 500' },
-  { path: '/slow', label: 'Lento' },
+  { path: '/hook', title: 'Todo bien', label: 'Siempre recibe el aviso' },
+  { path: '/flaky', title: 'Inestable', label: 'Falla 2 veces y luego lo recibe' },
+  { path: '/fail', title: 'Caído', label: 'Nunca lo recibe' },
+  { path: '/slow', title: 'Lento', label: 'Tarda tanto que cuenta como fallo' },
 ] as const;
 
 @Component({
   selector: 'tn-webhook-section',
-  imports: [CopyButton, FormsModule, SectionHeading, ShortIdPipe],
+  imports: [CopyButton, FormsModule, NotificationsChart, SectionHeading, ShortIdPipe],
   templateUrl: './webhook-section.html',
   styleUrl: './webhook-section.css',
 })

@@ -82,6 +82,10 @@ class InMemoryTrackingApi extends TrackingApi {
     return success(200, this.enqueued ? [notification] : []);
   }
 
+  async getNotificationTotals() {
+    return null;
+  }
+
   async isHealthy() {
     return true;
   }

@@ -1,7 +1,5 @@
 <div class="intro">
-  <p class="eyebrow">Microservicio · tracking-notifier</p>
-  <h1 id="hero-title">Cada envío,<br />evento por evento.</h1>
-  <p class="lead">Rastrea una guía, registra su recorrido y prueba la API en vivo.</p>
+  <h1 id="hero-title">Prueba técnica</h1>
 </div>
 
 <form class="lookup glass" role="search" (ngSubmit)="store.open()">
@@ -13,7 +11,7 @@
     autocomplete="off"
     spellcheck="false"
     maxlength="64"
-    placeholder="GUIA-1001"
+    placeholder="GUIA1"
     [ngModel]="session.trackingNumber()"
     (ngModelChange)="changeTrackingNumber($event)"
   />

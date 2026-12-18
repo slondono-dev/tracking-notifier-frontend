@@ -12,14 +12,6 @@ import { WebhookSection } from './features/webhook/webhook-section';
 
 const HEALTH_INTERVAL_MS = 10_000;
 
-const NAVIGATION = [
-  { id: 'rastreo', label: 'Rastreo' },
-  { id: 'eventos', label: 'Eventos' },
-  { id: 'ensayos', label: 'Ensayos' },
-  { id: 'webhook', label: 'Webhook' },
-  { id: 'api', label: 'API' },
-] as const;
-
 @Component({
   selector: 'tn-root',
   imports: [
@@ -39,7 +31,6 @@ export class App {
   private readonly api = inject(TrackingApi);
 
   protected readonly session = inject(Session);
-  protected readonly navigation = NAVIGATION;
   protected readonly healthy = signal<boolean | null>(null);
 
   constructor() {

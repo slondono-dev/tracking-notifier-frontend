@@ -23,8 +23,8 @@ export interface Trial {
 const POLL_INTERVAL_MS = 700;
 
 export class TrialContext {
-  readonly trackingNumber = `ENSAYO-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
-  readonly isolatedTenant = `ensayo-${crypto.randomUUID().slice(0, 8)}`;
+  readonly trackingNumber = `ensayo-${crypto.randomUUID().slice(0, 4)}`;
+  readonly isolatedTenant = `pruebas-${crypto.randomUUID().slice(0, 4)}`;
   hasVisibleShipment = false;
 
   constructor(

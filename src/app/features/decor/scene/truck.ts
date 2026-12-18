@@ -55,6 +55,19 @@ function livery(): CanvasTexture {
   return texture;
 }
 
+function softShadow(): CanvasTexture {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 256;
+  const context = canvas.getContext('2d')!;
+  const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gradient.addColorStop(0, 'rgba(7, 10, 77, 0.55)');
+  gradient.addColorStop(0.45, 'rgba(7, 10, 77, 0.22)');
+  gradient.addColorStop(1, 'rgba(7, 10, 77, 0)');
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 256, 256);
+  return new CanvasTexture(canvas);
+}
+
 export class Truck {
   readonly object = new Group();
   readonly body = new Group();
@@ -170,6 +183,83 @@ export class Truck {
         this.wheels.push(wheel);
         this.object.add(wheel);
       }
+    }
+
+    // Details that give the body depth: a soft contact shadow, grille, mirrors,
+    // roof deflector, door lines, rear doors, side skirts and spoked rims.
+    const contact = new Mesh(
+      new PlaneGeometry(5.4, 2.4),
+      new MeshBasicMaterial({ map: softShadow(), transparent: true, depthWrite: false }),
+    );
+    contact.rotation.x = -Math.PI / 2;
+    contact.position.set(0.1, 0.003, 0);
+    this.object.add(contact);
+
+    const trim = new MeshStandardMaterial({ color: '#2a2d45', roughness: 0.45, metalness: 0.3 });
+    const chrome = new MeshPhysicalMaterial({ color: '#eef0f8', roughness: 0.15, metalness: 0.9 });
+
+    const grille = new Mesh(new RoundedBoxGeometry(0.05, 0.42, CAB.width - 0.5, 2, 0.02), trim);
+    grille.position.set(cabFront + 0.01, LIFT + 0.34, 0);
+    this.body.add(grille);
+    for (let i = 0; i < 3; i++) {
+      const bar = new Mesh(new RoundedBoxGeometry(0.02, 0.025, CAB.width - 0.62, 1, 0.01), chrome);
+      bar.position.set(cabFront + 0.04, LIFT + 0.22 + i * 0.12, 0);
+      this.body.add(bar);
+    }
+
+    const deflector = new Mesh(
+      new RoundedBoxGeometry(0.75, 0.22, CAB.width - 0.06, 3, 0.08),
+      paint,
+    );
+    deflector.position.set(cab.x - 0.12, LIFT + CAB.height + 0.08, 0);
+    deflector.rotation.z = 0.32;
+    deflector.castShadow = true;
+    this.body.add(deflector);
+
+    const doorLine = new PlaneGeometry(0.012, CAB.height - 0.32);
+    const skirt = new RoundedBoxGeometry(1.35, 0.12, 0.05, 2, 0.02);
+    const armGeometry = new RoundedBoxGeometry(0.22, 0.03, 0.03, 1, 0.01);
+    const mirrorGeometry = new RoundedBoxGeometry(0.06, 0.26, 0.12, 2, 0.025);
+    for (const side of [1, -1]) {
+      const z = side * (CAB.width / 2 + 0.006);
+      for (const x of [cab.x - CAB.length / 2 + 0.16, cabFront - 0.12]) {
+        const line = new Mesh(doorLine, trim);
+        line.position.set(x, LIFT + CAB.height / 2 - 0.04, z);
+        line.rotation.y = side === 1 ? 0 : Math.PI;
+        this.body.add(line);
+      }
+      const handle = new Mesh(new RoundedBoxGeometry(0.16, 0.035, 0.03, 1, 0.012), chrome);
+      handle.position.set(cab.x - 0.12, LIFT + 0.78, side * (CAB.width / 2 + 0.012));
+      const arm = new Mesh(armGeometry, trim);
+      arm.position.set(cabFront - 0.18, LIFT + CAB.height - 0.42, side * (CAB.width / 2 + 0.1));
+      arm.rotation.y = side * 0.6;
+      const mirror = new Mesh(mirrorGeometry, trim);
+      mirror.position.set(cabFront - 0.1, LIFT + CAB.height - 0.42, side * (CAB.width / 2 + 0.2));
+      mirror.castShadow = true;
+      const sideSkirt = new Mesh(skirt, trim);
+      sideSkirt.position.set(-0.3, LIFT - 0.02, side * (CARGO.width / 2 - 0.06));
+      this.body.add(handle, arm, mirror, sideSkirt);
+    }
+
+    const back = cargoX - CARGO.length / 2 - 0.006;
+    const rearSeam = new Mesh(new PlaneGeometry(0.014, CARGO.height - 0.14), trim);
+    rearSeam.position.set(back, cargo.position.y, 0);
+    rearSeam.rotation.y = -Math.PI / 2;
+    this.body.add(rearSeam);
+    for (const z of [-0.12, 0.12]) {
+      const latch = new Mesh(new RoundedBoxGeometry(0.03, 0.9, 0.035, 1, 0.012), chrome);
+      latch.position.set(back - 0.01, cargo.position.y - 0.05, z);
+      this.body.add(latch);
+    }
+
+    const spoke = new RoundedBoxGeometry(WHEEL_RADIUS * 1.15, 0.235, 0.035, 1, 0.012);
+    for (const wheel of this.wheels) {
+      for (let i = 0; i < 3; i++) {
+        const rib = new Mesh(spoke, hub);
+        rib.rotation.y = (i * Math.PI) / 3;
+        wheel.add(rib);
+      }
+      wheel.castShadow = true;
     }
 
     for (const part of [chassis, cargo, cabin]) {

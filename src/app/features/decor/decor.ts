@@ -52,6 +52,16 @@ export class Decor {
     });
   }
 
+  private hideLoader(): void {
+    // Two frames so the first rendered frame is on screen before the loader fades.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        document.documentElement.classList.add('loaded');
+        setTimeout(() => document.getElementById('loader')?.remove(), 900);
+      }),
+    );
+  }
+
   private async load(): Promise<void> {
     try {
       const [{ DecorScene }] = await Promise.all([
@@ -69,6 +79,8 @@ export class Decor {
       this.ready.set(true);
     } catch (error) {
       console.warn('3D decoration unavailable', error);
+    } finally {
+      this.hideLoader();
     }
   }
 }

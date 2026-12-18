@@ -5,11 +5,6 @@
     <span class="wordmark">domina</span>
     <span class="product">tracking</span>
   </a>
-  <nav aria-label="Secciones">
-    @for (item of navigation; track item.id) {
-      <a [href]="'#' + item.id">{{ item.label }}</a>
-    }
-  </nav>
   <div class="context">
     <p
       class="health"
@@ -20,16 +15,6 @@
     >
       <span>{{ healthy() === false ? 'Sin conexión' : 'API' }}</span>
     </p>
-    <label class="tenant">
-      <span>Tenant</span>
-      <input
-        name="tenant"
-        autocomplete="off"
-        spellcheck="false"
-        maxlength="64"
-        [(ngModel)]="session.tenant"
-      />
-    </label>
   </div>
 </header>
 
@@ -69,7 +54,17 @@
 
 <footer>
   <span class="wordmark">domina</span>
-  <span class="eyebrow">tracking-notifier · prueba técnica · datos ficticios</span>
+  <span class="eyebrow">tracking-notifier · prueba técnica</span>
+  <label class="tenant">
+    <span>Tenant</span>
+    <input
+      name="tenant"
+      autocomplete="off"
+      spellcheck="false"
+      maxlength="64"
+      [(ngModel)]="session.tenant"
+    />
+  </label>
 </footer>
 
 <tn-request-log />

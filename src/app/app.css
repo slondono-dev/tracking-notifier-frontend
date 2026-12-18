@@ -50,28 +50,6 @@ header {
   text-transform: uppercase;
 }
 
-nav {
-  display: flex;
-  gap: 0.25rem;
-}
-
-nav a {
-  padding: 0.45rem 0.8rem;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  text-decoration: none;
-  transition:
-    background-color 0.15s,
-    color 0.15s;
-}
-
-nav a:hover {
-  background: var(--lavender);
-  color: var(--navy);
-}
-
 .context {
   display: flex;
   align-items: center;
@@ -163,10 +141,8 @@ footer {
   color: var(--navy);
 }
 
-@media (max-width: 1080px) {
-  nav {
-    display: none;
-  }
+footer .tenant {
+  margin-left: auto;
 }
 
 @media (max-width: 600px) {

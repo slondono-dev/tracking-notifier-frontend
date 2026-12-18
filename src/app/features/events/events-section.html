@@ -19,12 +19,28 @@
       <legend>Estado</legend>
       <div class="statuses">
         @for (item of statuses; track item) {
-          <label [style.--status]="info[item].color">
-            <input type="radio" name="status" [value]="item" [(ngModel)]="status" />
+          <label [style.--status]="info[item].color" [class.off]="customStatus().trim()">
+            <input
+              type="radio"
+              name="status"
+              [value]="item"
+              [ngModel]="status()"
+              (ngModelChange)="status.set($event); customStatus.set('')"
+            />
             {{ info[item].label }}
           </label>
         }
       </div>
+      <input
+        name="customStatus"
+        class="custom mono"
+        aria-label="Otro estado"
+        placeholder="O escribe otro estado…"
+        autocomplete="off"
+        spellcheck="false"
+        maxlength="40"
+        [(ngModel)]="customStatus"
+      />
     </fieldset>
 
     <div class="pair">
